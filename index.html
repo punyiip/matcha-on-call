@@ -357,6 +357,25 @@ button{font-family:var(--font-b);font-weight:600}
 .hero2 .tg3{font-family:var(--font-b)}
 
 </style>
+<style id="tune">
+#vO .lb{margin:12px 2px 6px;font-size:15px;font-weight:700;color:var(--moss)}
+#vO .qa{display:flex;align-items:center;gap:12px;margin:0}
+#vO .qa .q{margin:0;gap:8px;flex:none}
+#vO .qa .q button{width:42px;height:42px;font-size:21px}
+#vO .qa #add{flex:1;width:auto;min-width:0;white-space:nowrap;padding:12px 8px;font-size:16px;box-sizing:border-box}
+#outC .stp{font-size:17px;margin:12px 0 8px;justify-content:center}
+#outC .pay #payAmt{margin-top:0}
+#outC .payb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#outC .payb button{width:100%;min-width:0;box-sizing:border-box;margin:0;white-space:nowrap;padding:8px 6px;font-size:15px}
+#outC .msgd{margin-top:12px}
+#outC .msgd summary{cursor:pointer;color:var(--mute);font-size:15px;padding:6px 0;text-align:center}
+#outC .msgd textarea{min-height:150px;font-size:15px}
+#outC .pay #qr svg{width:200px}
+#vO #pS{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vO #pS .opt{min-width:0;min-height:0;flex:none;padding:8px 16px}
+#vO .qa .q b{min-width:24px;text-align:center}
+@media(max-width:380px){#vO .qa{gap:8px}#vO .qa .q{gap:2px}#vO .qa .q button{width:38px;height:38px;font-size:19px}#vO .qa #add{font-size:15px;padding:10px 4px}}
+</style>
 </head>
 <body>
 <div class="w">
@@ -373,21 +392,27 @@ button{font-family:var(--font-b);font-weight:600}
   <p class="cw">ทุกเมนูชงแบบ <b>Cold Whisk</b></p>
   <div class="row mgrid" id="pM"></div>
   <div class="row" style="margin-top:8px"><div class="opt" id="pMp"></div></div>
-  <h2 style="margin-top:16px"><span class="n">3</span>นม</h2>
+  <p class="lb">นม</p>
   <div class="row" id="pL"></div>
-  <h2 style="margin-top:16px"><span class="n">4</span>ความหวาน</h2>
+  <p class="lb">ความหวาน</p>
   <div class="row" id="pS"></div>
-  <h2 style="margin-top:16px"><span class="n">5</span>จำนวน</h2>
-  <div class="q"><button id="mi">−</button><b id="qv">1</b><button id="pl">+</button></div>
-  <button class="pri" id="add" style="width:100%">เพิ่มลงรายการ</button>
+  <p class="lb">จำนวน (แก้ว)</p>
+  <div class="qa"><div class="q"><button id="mi">−</button><b id="qv">1</b><button id="pl">+</button></div><button class="pri" id="add">เพิ่มลงรายการ</button></div>
  </div>
  <div class="card" id="cartC"><h2>รายการที่เลือก</h2><div id="cart"></div>
   <p class="mute" style="margin:12px 0 4px">วันที่รับ (แจ้งล่วงหน้า 1 วัน · จ-ศ เว้นวันหยุดราชการ)</p><input id="date" type="hidden"><div class="dbar"><span id="dtxt"></span><button class="sm" id="dchg" type="button">เปลี่ยนวัน</button></div><div id="dpick" class="row dpick" role="radiogroup" aria-label="เลือกวันที่รับ"></div><div id="closedNote" class="mute" style="margin-top:6px"></div>
   <div class="line" style="border:0;font-weight:700"><span>รวม</span><span id="tot">0 บาท</span></div>
   <button class="pk" id="mk" style="width:100%">ขอรับมัตจะ</button>
  </div>
- <div class="card hide" id="outC"><h2>ชำระเงิน</h2><div class="pay"><div id="qr"></div><div id="payAmt"></div><div id="paySum" class="mute" style="margin-top:6px"></div><p style="margin:6px 0 0;font-weight:600">พร้อมเพย์ · PUNSITA TANGKUM</p><p class="mute" style="margin:2px 0 0">081-616-5941 · สแกนด้วยแอปธนาคารใดก็ได้<br>บันทึกหน้าจอเก็บไว้เป็นสลิปได้ค่ะ</p><button class="sm" id="cpn" style="margin-top:10px">คัดลอกเบอร์พร้อมเพย์</button><div class="banks"><button class="sm pri" id="saveQr" style="width:100%;margin-top:10px">บันทึกรูป QR ลงเครื่อง</button><p class="mute" style="margin:8px 0 0;font-size:14px">บันทึกแล้วเปิดแอปธนาคาร สแกนจากอัลบั้มรูปได้เลยค่ะ</p></div><h2 style="margin-top:20px">ส่งข้อความเข้า LINE</h2><p class="mute" style="margin:0">โอนเสร็จแล้ว กดปุ่มด้านล่าง แล้วแนบสลิปในแชตด้วย</p><textarea id="msg" readonly></textarea>
-  <div class="row" style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch"><button class="pri" id="cp" style="width:100%;min-width:0;box-sizing:border-box;padding:13px 6px;font-size:16px;white-space:nowrap">คัดลอก</button><a id="ln" target="_blank" rel="noopener" style="display:flex;min-width:0;text-decoration:none"><button class="pk" style="width:100%;min-width:0;box-sizing:border-box;padding:13px 6px;font-size:16px;white-space:nowrap">กดเพื่อรับมัตจะ</button></a></div>
+ <div class="card hide" id="outC"><h2>ขอบคุณค่ะ 🍵 ขั้นต่อไปมี 2 ข้อ</h2>
+  <p id="paySum" class="mute" style="margin:0 0 4px;font-size:15px;line-height:1.5"></p>
+  <div class="pay"><h2 class="stp"><span class="n">1</span>โอนพร้อมเพย์</h2><div id="payAmt"></div><div id="qr"></div>
+   <p style="margin:6px 0 0;font-weight:600;font-size:15px">PUNSITA TANGKUM · 081-616-5941</p>
+   <div class="payb"><button class="sm" id="cpn" type="button">คัดลอกเบอร์</button><button class="sm pri" id="saveQr" type="button">บันทึกรูป QR</button></div>
+   <p class="mute" style="margin:8px 0 0;font-size:13px;line-height:1.5">โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR แล้วเปิดแอปธนาคาร สแกนจากอัลบั้มรูป</p></div>
+  <h2 class="stp" style="margin-top:16px"><span class="n">2</span>ส่งรายการเข้าแชต แล้วแนบสลิป</h2>
+  <a id="ln" target="_blank" rel="noopener" style="display:block;text-decoration:none"><button class="pk" style="width:100%;box-sizing:border-box">กดเพื่อรับมัตจะ</button></a>
+  <details class="msgd"><summary>ดูหรือคัดลอกข้อความ</summary><textarea id="msg" readonly></textarea><button class="pri" id="cp" type="button" style="width:100%;margin-top:8px;box-sizing:border-box">คัดลอก</button></details>
   <button class="pri hide" id="sv" style="width:100%;margin-top:8px">บันทึกเข้าหลังบ้าน</button></div>
  <p class="ty">ขอบคุณค่ะ 🙏🏻🍵</p>
  <p style="text-align:center;margin:0"><a href="https://lin.ee/PMOF92e" target="_blank" rel="noopener" class="lnk">สอบถามร้านทาง LINE</a></p>
