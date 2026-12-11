@@ -418,7 +418,8 @@ button{font-family:var(--font-b);font-weight:600}
    <p style="margin:6px 0 0;font-weight:600;font-size:15px">PUNSITA TANGKUM · 081-616-5941</p>
    <div class="payb"><button class="sm" id="cpn" type="button">คัดลอกเบอร์</button><button class="sm" id="saveQr" type="button">บันทึกรูป QR</button></div>
    <p class="mute" style="margin:8px 0 0;font-size:13px;line-height:1.5">โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR แล้วเปิดแอปธนาคาร สแกนจากอัลบั้มรูป</p></div>
-  <h2 class="stp" style="margin-top:16px"><span class="n">2</span>ส่งรายการเข้าแชต แล้วแนบสลิป</h2>
+  <h2 class="stp" id="s2h" style="margin-top:16px"><span class="n">2</span>ส่งรายการเข้าแชต แล้วแนบสลิป</h2>
+  <div id="sentN" class="hide" style="text-align:center;margin-top:16px"><p style="margin:0 0 4px;font-weight:700;color:var(--moss)">ส่งรายการเข้าแชตแล้ว ✓</p><p class="mute" style="margin:0 0 10px;font-size:15px;line-height:1.5">โอนเสร็จ แนบรูปสลิปในแชตได้เลยค่ะ</p><button class="pri" id="back" type="button" style="width:100%;box-sizing:border-box">กลับไปแชตเพื่อแนบสลิป</button></div>
   <a id="ln" target="_blank" rel="noopener" style="display:block;text-decoration:none"><button class="pk" style="width:100%;box-sizing:border-box">กดเพื่อรับมัตจะ</button></a>
   <details class="msgd"><summary>ดูหรือคัดลอกข้อความ</summary><textarea id="msg" readonly></textarea><button class="pri" id="cp" type="button" style="width:100%;margin-top:8px;box-sizing:border-box">คัดลอก</button></details>
   <button class="pri hide" id="sv" style="width:100%;margin-top:8px">บันทึกเข้าหลังบ้าน</button></div>
@@ -1751,11 +1752,19 @@ const lineUrl=t=>OA_ID?'https://line.me/R/oaMessage/'+OA_ID+'/?'+encodeURICompon
 let last=null,editId=null;
 const LIFF_ID='2013130193-KgjG124D';let liffOk=false;
 try{if(window.liff&&liff.init){liff.init({liffId:LIFF_ID}).then(()=>{liffOk=!!(liff.isInClient&&liff.isInClient());if(liffOk){liff.getProfile().then(pr=>{const nm=$('name');if(nm&&!nm.value.trim()&&pr&&pr.displayName){nm.value=pr.displayName;nm.dispatchEvent(new Event('input',{bubbles:true}))}}).catch(()=>{})}}).catch(()=>{liffOk=false})}}catch(e){liffOk=false}
+let sentTxt=null;
+function showSent(ok){$('sentN').classList.toggle('hide',!ok);$('s2h').classList.toggle('hide',ok);$('ln').style.display=ok?'none':'block';const h=document.querySelector('#outC .oh');if(h)h.textContent=ok?'เหลืออีก 1 ขั้นค่ะ 🍵':'เหลืออีก 2 ขั้นค่ะ 🍵'}
+function autoSend(){
+ if(!liffOk||!last)return;
+ if(sentTxt===last.text){showSent(true);return}
+ const t=last.text;
+ liff.sendMessages([{type:'text',text:t}]).then(()=>{sentTxt=t;showSent(true);toast('ส่งเข้า LINE แล้วค่ะ')}).catch(()=>{showSent(false);toast('ส่งอัตโนมัติไม่สำเร็จ กดปุ่มด้านล่างเพื่อส่งค่ะ')});
+}
 $('ln').addEventListener('click',e=>{
  if(!liffOk||!last)return;
- e.preventDefault();
- liff.sendMessages([{type:'text',text:last.text}]).then(()=>{toast('ส่งเข้า LINE แล้วค่ะ');setTimeout(()=>{try{liff.closeWindow()}catch(_){}},400)}).catch(()=>{liffOk=false;toast('ส่งอัตโนมัติไม่สำเร็จ กดปุ่มอีกครั้งเพื่อส่งแบบเดิมค่ะ')});
+ e.preventDefault();autoSend();
 });
+$('back').onclick=()=>{try{liff.closeWindow()}catch(_){toast('กลับไปที่แชต LINE แล้วแนบสลิปได้เลยค่ะ')}};
 $('vO').addEventListener('click',e=>{
  const t=e.target.closest('[data-m],[data-s],[data-l],[data-r],[data-e],#pMp');if(!t)return;
  if(t.dataset.m)cur.m=t.dataset.m;else if(t.dataset.s)cur.sw=+t.dataset.s;else if(t.dataset.l)cur.ml=+t.dataset.l;else if(t.id==='pMp')cur.mp=!cur.mp;
@@ -1775,7 +1784,8 @@ $('mk').onclick=()=>{
  $('payAmt').textContent='฿'+last.total;
  $('paySum').textContent=last.name+' · '+last.bld+' · รับ '+new Date(last.d+'T00:00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})+' · ส่ง 8.00–9.00 น.';
  try{$('qr').innerHTML=qrSvg(ppPayload(PP_PHONE,last.total))}catch(e){$('qr').innerHTML=''}
- $('outC').classList.remove('hide');$('outC').scrollIntoView({behavior:'smooth'});
+ showSent(false);$('outC').classList.remove('hide');$('outC').scrollIntoView({behavior:'smooth'});
+ autoSend();
 };
 $('cpn').onclick=async()=>{try{await navigator.clipboard.writeText(PP_PHONE);toast('คัดลอกเบอร์แล้วค่ะ')}catch(e){toast('เบอร์ 081-616-5941')}};
 $('cp').onclick=async()=>{
