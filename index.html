@@ -1715,10 +1715,8 @@ function qrSvg(text){
 
 const lineUrl=t=>OA_ID?'https://line.me/R/oaMessage/'+OA_ID+'/?'+encodeURIComponent(t):'https://line.me/R/msg/text/?'+encodeURIComponent(t);
 let last=null,editId=null;
-const DBG=/Line\//i.test(navigator.userAgent);
-function dbg(t){if(!DBG)return;let q=document.getElementById('lq');if(!q){q=document.createElement('p');q.id='lq';q.className='mute';q.style.cssText='text-align:center;font-size:12px;margin:6px 0 0;word-break:break-all';$('ln').parentNode.after(q)}q.textContent='[ทดสอบ] '+t}
 const LIFF_ID='2013130193-KgjG124D';let liffOk=false;
-try{if(window.liff&&liff.init){liff.init({liffId:LIFF_ID}).then(()=>{liffOk=!!(liff.isInClient&&liff.isInClient());dbg('init ผ่าน inClient='+liffOk+' login='+(liff.isLoggedIn&&liff.isLoggedIn()));if(liffOk){liff.getProfile().then(pr=>{dbg('โปรไฟล์='+(pr&&pr.displayName));const nm=$('name');if(nm&&!nm.value.trim()&&pr&&pr.displayName){nm.value=pr.displayName;nm.dispatchEvent(new Event('input',{bubbles:true}))}}).catch(e=>{dbg('โปรไฟล์พัง '+(e&&(e.code||'')+' '+(e&&e.message||e)))})}}).catch(e=>{liffOk=false;dbg('init พัง '+(e&&(e.code||'')+' '+(e&&e.message||e)))}).catch(()=>{liffOk=false})}}catch(e){liffOk=false}
+try{if(window.liff&&liff.init){liff.init({liffId:LIFF_ID}).then(()=>{liffOk=!!(liff.isInClient&&liff.isInClient());if(liffOk){liff.getProfile().then(pr=>{const nm=$('name');if(nm&&!nm.value.trim()&&pr&&pr.displayName){nm.value=pr.displayName;nm.dispatchEvent(new Event('input',{bubbles:true}))}}).catch(()=>{})}}).catch(()=>{liffOk=false})}}catch(e){liffOk=false}
 $('ln').addEventListener('click',e=>{
  if(!liffOk||!last)return;
  e.preventDefault();
@@ -1828,6 +1826,8 @@ $('tO').onclick=()=>show('O');$('tB').onclick=()=>{show('B');drawBO()};
 
 $('date').min=day(1);$('date').value=nextWork();$('date').onchange=()=>{drawClosed();drawCd()};drawClosed();drawCd();$('bd').value=day(1);
 drawPick();drawCart();
+try{let q=new URLSearchParams(location.search),k=q.get('m');if(!k&&q.get('liff.state')){k=new URLSearchParams(String(q.get('liff.state')).replace(/^\/?\??/,'')).get('m')}
+ if(k&&MENU[k]){cur.m=k;drawPick();setTimeout(()=>{try{$('pM').scrollIntoView({block:'start'})}catch(e){}},300)}}catch(e){}
 
 (async()=>{
  try{
