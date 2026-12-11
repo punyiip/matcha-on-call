@@ -367,8 +367,9 @@ button{font-family:var(--font-b);font-weight:600}
 <div class="tabs"><button id="tO" class="on">สั่งมัตจะ</button><button id="tB" class="hide">หลังบ้าน</button></div>
 
 <section id="vO">
- <div class="card"><h2><span class="n">1</span>ชื่อและที่ส่ง</h2><input id="name" placeholder="เช่น ปุญสิตา" autocomplete="name"><select id="bld"><option selected>ตึก 400 เตียง</option><option>ตึก 100 เตียง</option></select><p class="mute" style="margin:2px 2px 10px;font-size:14px;line-height:1.5">ส่งได้ที่ตึก 400 เตียงและตึก 100 เตียงค่ะ 🩷</p><input id="ward" placeholder="วอร์ด / ชั้น เช่น วอร์ด 5A ชั้น 3"><input id="tel" type="tel" inputmode="tel" placeholder="เบอร์โทร"></div>
+ <div class="card"><h2><span class="n">1</span>ชื่อและที่ส่ง</h2><input id="name" placeholder="เช่น ปุญสิตา" autocomplete="name"><select id="bld"><option selected>ตึก 400 เตียง</option><option>ตึก 100 เตียง</option></select><p class="mute" style="margin:2px 2px 10px;font-size:14px;line-height:1.5">ส่งได้ที่ตึก 400 เตียงและตึก 100 เตียงค่ะ 🩷</p><input id="ward" placeholder="วอร์ด / ชั้น เช่น วอร์ด 5A ชั้น 3"><input id="tel" type="tel" inputmode="tel" placeholder="เบอร์โทร"><p id="forgetP" style="display:none;margin:0 2px;font-size:13px;line-height:1.4"><button type="button" id="forget" style="background:none;border:0;padding:6px 0;margin:0;width:auto;height:auto;min-width:0;font-size:13px;color:var(--mute);text-decoration:underline;box-shadow:none;border-radius:0">ไม่ใช่คุณ? ล้างข้อมูลที่จำไว้</button></p></div>
  <div class="card"><h2><span class="n">2</span>เลือกมัตจะ</h2>
+  <div id="againW" style="display:none;margin:0 0 12px"><button type="button" class="sm" id="again">↻ เหมือนครั้งก่อน</button><p id="againT" class="mute" style="margin:6px 2px 0;font-size:13px;line-height:1.5"></p></div>
   <p class="cw">ทุกเมนูชงแบบ <b>Cold Whisk</b></p>
   <div class="row mgrid" id="pM"></div>
   <div class="row" style="margin-top:8px"><div class="opt" id="pMp"></div></div>
@@ -1735,6 +1736,7 @@ $('pl').onclick=()=>{if(cartCups()+cur.q>=CAP){toast('จำกัด 5 แก�
 $('add').onclick=()=>{if(cartCups()+cur.q>CAP){toast('จำกัด 5 แก้วค่ะ (ตอนนี้เลือกไว้ '+cartCups()+' แก้ว)');return}cart.push({...cur});cur={m:cur.m,mp:false,ml:cur.ml,sw:cur.sw,q:1};drawPick();drawCart();toast('เพิ่มแล้วค่ะ 🍵')};
 $('mk').onclick=()=>{
  last=build();if(!last)return;
+ memSet({name:$('name').value.trim(),bld:$('bld').value,ward:$('ward').value.trim(),tel:$('tel').value.trim(),cart:cart.map(i=>({m:i.m,mp:i.mp,ml:i.ml,sw:i.sw,q:i.q}))});
  $('sv').textContent=editId?'บันทึกการแก้ไข':'บันทึกเข้าหลังบ้าน';
  $('msg').value=last.text;$('ln').href=lineUrl(last.text);
  $('payAmt').textContent='฿'+last.total;
@@ -1828,6 +1830,22 @@ $('date').min=day(1);$('date').value=nextWork();$('date').onchange=()=>{drawClos
 drawPick();drawCart();
 try{let q=new URLSearchParams(location.search),k=q.get('m');if(!k&&q.get('liff.state')){k=new URLSearchParams(String(q.get('liff.state')).replace(/^\/?\??/,'')).get('m')}
  if(k&&MENU[k]){cur.m=k;drawPick();setTimeout(()=>{try{$('pM').scrollIntoView({block:'start'})}catch(e){}},300)}}catch(e){}
+
+const MEM='moc.v1';
+function memGet(){try{return JSON.parse(localStorage.getItem(MEM)||'null')}catch(e){return null}}
+function memSet(o){try{localStorage.setItem(MEM,JSON.stringify(o))}catch(e){}}
+function memClear(){try{localStorage.removeItem(MEM)}catch(e){}}
+function memCart(c){return(Array.isArray(c)?c:[]).map(i=>({m:String(i.m),mp:!!i.mp,ml:i.ml|0,sw:i.sw|0,q:i.q|0})).filter(i=>MENU[i.m]&&i.ml>=0&&i.ml<LK.length&&i.sw>=0&&i.sw<SW.length&&i.q>=1&&i.q<=CAP)}
+(function(){const m=memGet();if(!m)return;
+ const set=(id,v)=>{const e=$(id);if(e&&typeof v==='string'&&v&&!e.value.trim())e.value=v};
+ set('name',m.name);set('ward',m.ward);set('tel',m.tel);
+ if(m.bld&&[...$('bld').options].some(o=>o.value===m.bld))$('bld').value=m.bld;
+ $('forgetP').style.display='';
+ const c=memCart(m.cart);
+ if(c.length&&c.reduce((a,i)=>a+i.q,0)<=CAP){$('againW').style.display='';$('againT').textContent=c.map(lineTxt).join(' + ');
+  $('again').onclick=()=>{cart.length=0;c.forEach(i=>cart.push({...i}));drawCart();toast('เติมรายการครั้งก่อนแล้ว เลือกวันที่รับแล้วกดขอรับมัตจะได้เลยค่ะ');try{$('cartC').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}}
+})();
+$('forget').onclick=e=>{e.preventDefault();memClear();['name','ward','tel'].forEach(id=>{$(id).value=''});$('forgetP').style.display='none';$('againW').style.display='none';toast('ล้างข้อมูลที่จำไว้แล้วค่ะ')};
 
 (async()=>{
  try{
