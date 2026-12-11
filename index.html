@@ -363,6 +363,8 @@ button{font-family:var(--font-b);font-weight:600}
 #vO .qa .q{margin:0;gap:8px;flex:none}
 #vO .qa .q button{width:42px;height:42px;font-size:21px}
 #vO .qa #add{flex:1;width:auto;min-width:0;white-space:nowrap;padding:12px 8px;font-size:16px;box-sizing:border-box}
+#outC p,#outC summary{text-wrap:balance}
+#outC .oh{justify-content:center;text-align:center;margin-bottom:6px}
 #outC .stp{font-size:17px;margin:12px 0 8px;justify-content:center}
 #outC .pay #payAmt{margin-top:0}
 #outC .payb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -404,11 +406,11 @@ button{font-family:var(--font-b);font-weight:600}
   <div class="line" style="border:0;font-weight:700"><span>รวม</span><span id="tot">0 บาท</span></div>
   <button class="pk" id="mk" style="width:100%">ขอรับมัตจะ</button>
  </div>
- <div class="card hide" id="outC"><h2>ขอบคุณค่ะ 🍵 ขั้นต่อไปมี 2 ข้อ</h2>
-  <p id="paySum" class="mute" style="margin:0 0 4px;font-size:15px;line-height:1.5"></p>
+ <div class="card hide" id="outC"><h2 class="oh">เหลืออีก 2 ขั้นค่ะ 🍵</h2>
+  <p id="paySum" class="mute" style="margin:0 0 4px;font-size:15px;line-height:1.5;text-align:center"></p>
   <div class="pay"><h2 class="stp"><span class="n">1</span>โอนพร้อมเพย์</h2><div id="payAmt"></div><div id="qr"></div>
    <p style="margin:6px 0 0;font-weight:600;font-size:15px">PUNSITA TANGKUM · 081-616-5941</p>
-   <div class="payb"><button class="sm" id="cpn" type="button">คัดลอกเบอร์</button><button class="sm pri" id="saveQr" type="button">บันทึกรูป QR</button></div>
+   <div class="payb"><button class="sm" id="cpn" type="button">คัดลอกเบอร์</button><button class="sm" id="saveQr" type="button">บันทึกรูป QR</button></div>
    <p class="mute" style="margin:8px 0 0;font-size:13px;line-height:1.5">โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR แล้วเปิดแอปธนาคาร สแกนจากอัลบั้มรูป</p></div>
   <h2 class="stp" style="margin-top:16px"><span class="n">2</span>ส่งรายการเข้าแชต แล้วแนบสลิป</h2>
   <a id="ln" target="_blank" rel="noopener" style="display:block;text-decoration:none"><button class="pk" style="width:100%;box-sizing:border-box">กดเพื่อรับมัตจะ</button></a>
