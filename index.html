@@ -1716,14 +1716,11 @@ function qrSvg(text){
 const lineUrl=t=>OA_ID?'https://line.me/R/oaMessage/'+OA_ID+'/?'+encodeURIComponent(t):'https://line.me/R/msg/text/?'+encodeURIComponent(t);
 let last=null,editId=null;
 const LIFF_ID='2013130193-KgjG124D';let liffOk=false;
-const DBG=/Line\//i.test(navigator.userAgent);
-function dbg(t){if(!DBG)return;let q=document.getElementById('lq');if(!q){q=document.createElement('p');q.id='lq';q.className='mute';q.style.cssText='text-align:center;font-size:12px;margin:6px 0 0;word-break:break-all';$('ln').parentNode.after(q)}q.textContent='[ทดสอบ] '+t}
-dbg('เริ่มโหลด liff='+(window.liff?'มี':'ไม่มี SDK')+' url='+location.href.slice(0,60));
-try{if(window.liff&&liff.init){liff.init({liffId:LIFF_ID}).then(()=>{liffOk=!!(liff.isInClient&&liff.isInClient());dbg('init ผ่าน inClient='+liffOk+' os='+(liff.getOS&&liff.getOS()))}).catch(e=>{liffOk=false;dbg('init พัง '+(e&&(e.code||'')+' '+(e&&e.message||e)))})}else dbg('ไม่มี liff.init')}catch(e){liffOk=false;dbg('error '+e)}
+try{if(window.liff&&liff.init){liff.init({liffId:LIFF_ID}).then(()=>{liffOk=!!(liff.isInClient&&liff.isInClient());if(liffOk){liff.getProfile().then(pr=>{const nm=$('name');if(nm&&!nm.value.trim()&&pr&&pr.displayName){nm.value=pr.displayName;nm.dispatchEvent(new Event('input',{bubbles:true}))}}).catch(()=>{})}}).catch(()=>{liffOk=false})}}catch(e){liffOk=false}
 $('ln').addEventListener('click',e=>{
  if(!liffOk||!last)return;
  e.preventDefault();
- liff.sendMessages([{type:'text',text:last.text}]).then(()=>{toast('ส่งเข้า LINE แล้วค่ะ');try{liff.closeWindow()}catch(_){}}).catch(er=>{dbg('ส่งพัง '+(er&&(er.code||'')+' '+(er&&er.message||er)));liffOk=false;toast('ส่งอัตโนมัติไม่สำเร็จ กดปุ่มอีกครั้งเพื่อส่งแบบเดิมค่ะ')});
+ liff.sendMessages([{type:'text',text:last.text}]).then(()=>{toast('ส่งเข้า LINE แล้วค่ะ');try{liff.closeWindow()}catch(_){}}).catch(()=>{liffOk=false;toast('ส่งอัตโนมัติไม่สำเร็จ กดปุ่มอีกครั้งเพื่อส่งแบบเดิมค่ะ')});
 });
 $('vO').addEventListener('click',e=>{
  const t=e.target.closest('[data-m],[data-s],[data-l],[data-r],[data-e],#pMp');if(!t)return;
