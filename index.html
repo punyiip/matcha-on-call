@@ -377,6 +377,12 @@ button{font-family:var(--font-b);font-weight:600}
 #vO #pS .opt{min-width:0;min-height:0;flex:none;padding:8px 16px}
 #vO .qa .q b{min-width:24px;text-align:center}
 @media(max-width:380px){#vO .qa{gap:8px}#vO .qa .q{gap:2px}#vO .qa .q button{width:38px;height:38px;font-size:19px}#vO .qa #add{font-size:15px;padding:10px 4px}}
+#vO .lb{margin:12px 2px 6px;font-size:15px}
+#vO .qa .q{gap:4px}
+#vO .qa .q button{width:34px;height:34px;min-height:0;font-size:18px;padding:0}
+#vO .qa .q b{min-width:22px;font-size:17px}
+#vO .qa #add{min-height:0;height:38px;padding:6px 8px;font-size:15px}
+#outC #back{margin:0}
 </style>
 </head>
 <body>
@@ -414,6 +420,7 @@ button{font-family:var(--font-b);font-weight:600}
    <p class="mute" style="margin:8px 0 0;font-size:13px;line-height:1.5">โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR แล้วเปิดแอปธนาคาร สแกนจากอัลบั้มรูป</p></div>
   <h2 class="stp" style="margin-top:16px"><span class="n">2</span>ส่งรายการเข้าแชต แล้วแนบสลิป</h2>
   <a id="ln" target="_blank" rel="noopener" style="display:block;text-decoration:none"><button class="pk" style="width:100%;box-sizing:border-box">กดเพื่อรับมัตจะ</button></a>
+  <div id="sentB" style="display:none;text-align:center;margin-top:12px"><p style="margin:0 0 8px;font-weight:700;color:var(--moss)">ส่งรายการแล้ว ✓</p><p class="mute" style="margin:0 0 10px;font-size:15px;line-height:1.5">ขั้นต่อไป: แนบรูปสลิปโอนเงินในแชต</p><button class="pri" id="back" type="button" style="width:100%;box-sizing:border-box">กลับไปแชตเพื่อแนบสลิป</button></div>
   <details class="msgd"><summary>ดูหรือคัดลอกข้อความ</summary><textarea id="msg" readonly></textarea><button class="pri" id="cp" type="button" style="width:100%;margin-top:8px;box-sizing:border-box">คัดลอก</button></details>
   <button class="pri hide" id="sv" style="width:100%;margin-top:8px">บันทึกเข้าหลังบ้าน</button></div>
  <p class="ty">ขอบคุณค่ะ 🙏🏻🍵</p>
@@ -1748,8 +1755,9 @@ try{if(window.liff&&liff.init){liff.init({liffId:LIFF_ID}).then(()=>{liffOk=!!(l
 $('ln').addEventListener('click',e=>{
  if(!liffOk||!last)return;
  e.preventDefault();
- liff.sendMessages([{type:'text',text:last.text}]).then(()=>{toast('ส่งเข้า LINE แล้วค่ะ');try{liff.closeWindow()}catch(_){}}).catch(()=>{liffOk=false;toast('ส่งอัตโนมัติไม่สำเร็จ กดปุ่มอีกครั้งเพื่อส่งแบบเดิมค่ะ')});
+ liff.sendMessages([{type:'text',text:last.text}]).then(()=>{toast('ส่งเข้า LINE แล้วค่ะ');$('ln').style.display='none';$('sentB').style.display='';try{$('sentB').scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}}).catch(()=>{liffOk=false;toast('ส่งอัตโนมัติไม่สำเร็จ กดปุ่มอีกครั้งเพื่อส่งแบบเดิมค่ะ')});
 });
+$('back').onclick=()=>{try{liff.closeWindow()}catch(_){toast('กลับไปที่แชต LINE แล้วแนบสลิปได้เลยค่ะ')}};
 $('vO').addEventListener('click',e=>{
  const t=e.target.closest('[data-m],[data-s],[data-l],[data-r],[data-e],#pMp');if(!t)return;
  if(t.dataset.m)cur.m=t.dataset.m;else if(t.dataset.s)cur.sw=+t.dataset.s;else if(t.dataset.l)cur.ml=+t.dataset.l;else if(t.id==='pMp')cur.mp=!cur.mp;
