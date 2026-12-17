@@ -1729,7 +1729,7 @@ const offDay=d=>{const w=new Date(d+'T00:00:00Z').getUTCDay();return w===0||w===
 const CAP=5,USED=Object.assign({},ST0.used||{});/* วัน→แก้วที่สั่งแล้ว อัปเดตโดย Claude ตามยอดที่คัดลอกจากหลังบ้าน เช่น {'2026-11-09':6} */
 const left=d=>Math.max(0,CAP-(USED[d]||0));
 function drawCd(){const el=$('cd'),v=$('date').value;if(!el)return;if(!v||offDay(v)){el.style.display='none';return}el.style.display='';const l=CLOSED.includes(v)?0:left(v);const dt=new Date(v+'T00:00:00Z').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'});el.className='cd'+(l?'':' zero');el.innerHTML='<div>วัน'+dt.replace('วัน','')+'<br>'+(l?'เหลือ <b>'+l+'</b> แก้ว':'<b>เต็มแล้ว</b>')+'</div><div class="dots" aria-hidden="true">'+Array.from({length:CAP},(_,i)=>'<i'+(i<l?' class="on"':'')+'></i>').join('')+'</div>'}
-const nextWork=()=>{let n=1;while(offDay(day(n)))n++;return day(n)};
+const nextWork=()=>{let n=1;while(offDay(day(n))||CLOSED.includes(day(n))||left(day(n))<=0){if(++n>60)return day(1)}return day(n)};/* วันแรกที่ว่างจริง ข้ามวันปิด/เต็ม */
 function drawClosed(){const v=$('date').value;$('closedNote').textContent=v&&offDay(v)?'รับเฉพาะวันจันทร์–ศุกร์ เว้นวันหยุดราชการค่ะ กรุณาเลือกวันอื่น 🙏🏻':(CLOSED.includes(v)||left(v)<=0)?'วันนี้เต็มแล้วค่ะ กรุณาเลือกวันอื่น 🙏🏻':''}
 const PP_PHONE='0816165941';
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let k=0;k<8;k++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
