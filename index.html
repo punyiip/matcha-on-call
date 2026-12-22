@@ -1724,7 +1724,7 @@ function build(){
  if(!editId&&cart.reduce((a,i)=>a+i.q,0)>left(d)){toast('วันนี้เหลือ '+left(d)+' แก้ว ลดจำนวนหรือเลือกวันอื่น');return null}
  const total=cart.reduce((a,i)=>a+price(i)*i.q,0);
  const dt=new Date(d+'T00:00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'});
- return {name,bld,tel,d,total,text:'🍵 matcha on call\nขอรับมัตจะ\n\nชื่อ: '+name+'\nตึก/เบอร์: '+bld+' / '+tel+'\nรายการ:\n'+cart.map(i=>'• '+lineTxt(i)).join('\n')+'\nวันที่รับ: '+dt+' ('+d+')\nรวม '+total+' บาท (โอนพร้อมเพย์ แนบสลิป)\n\nอยากแบ่งสิ่งที่รักให้ได้ลอง 🙏🏻🍵\n🩷 รบกวนแจ้งล่วงหน้า 1 วัน 🩷'};
+ return {name,bld,tel,d,total,text:'🍵 matcha on call\nขอรับมัตจะ\n\nชื่อ: '+name+'\nตึก/เบอร์: '+bld+' / '+tel+'\nรายการ:\n'+cart.map(i=>'• '+lineTxt(i)).join('\n')+'\nวันที่รับ: '+dt+' ('+d+')\nรวม '+total+' บาท (โอนพร้อมเพย์ แนบสลิป)\n\n🩷 รบกวนแจ้งล่วงหน้า 1 วัน 🩷'};
 }
 const ST0=window.MATCHA_STATE||{closed:[],used:{}};const CLOSED=(ST0.closed||[]).slice();/* วันที่รับออเดอร์เต็มแล้ว เช่น ['2026-11-06'] */
 const HOL=['2026-12-07','2026-12-10','2026-12-31','2027-01-01'];/* วันหยุดราชการ (ไม่รวมเสาร์-อาทิตย์ ซึ่งตัดอัตโนมัติ) */
